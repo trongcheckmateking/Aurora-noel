@@ -127,7 +127,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 <footer><section class="countdown" aria-label="Đếm ngược đến Giáng sinh"><p id="countTitle" class="count-title">Đếm ngược Giáng sinh</p><div class="times" id="clock"><div class="time"><b id="days">00</b><span>ngày</span></div><div class="time"><b id="hours">00</b><span>giờ</span></div><div class="time"><b id="mins">00</b><span>phút</span></div><div class="time"><b id="secs">00</b><span>giây</span></div></div></section>
-<nav class="dock" aria-label="Điều khiển cảnh"><button id="tree" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg>Cây thông</button><button id="burst" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Bung hạt</button><button id="openGift" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg>Mở quà</button></nav></footer>
+<nav class="dock" aria-label="Điều khiển cảnh"><button id="tree" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg>Cây thông</button><button id="burst" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Bung hạt</button></nav></footer>
 <div id="viewfinder" hidden><video id="inputVideo" muted playsinline autoplay></video><canvas id="bones" width="200" height="150"></canvas><span id="handLabel">Đưa tay vào khung</span></div>
 <div id="cursor" class="cursor" hidden></div><div id="toast" role="status" hidden></div><span class="sr" id="announcement" aria-live="polite"></span>
 </main>
@@ -135,7 +135,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <li><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg><div><strong>Xoay cây 360°</strong><small>Kéo ngang để xoay, kéo dọc để đổi góc nhìn. Tuyết sẽ phủ lên cành khi bạn xoay cây. Nút ở góc phải trên cùng giúp bạn ngắm cây gần hơn.</small></div></li>
 <li><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><div><strong>Xòe tay để bung hạt</strong><small>Bật camera và xòe bàn tay, hoặc tách hai ngón trên màn hình để cây và quà bung thành quả cầu ánh sáng. Kéo theo mọi hướng hoặc di chuyển lòng bàn tay đang xòe để xoay quả cầu.</small></div></li>
 <li><svg class="icon" aria-hidden="true"><use href="#i-fist"/></svg><div><strong>Nắm tay để tụ cây</strong><small>Giữ tay nắm và di chuyển ngang để xoay. Trên màn hình, chụm hai ngón để thu cây.</small></div></li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg><div><strong>Mở lời chúc</strong><small>Chạm hộp quà hoặc tâm vàng của cụm hạt. Với camera, trỏ vào quà rồi chụm ngón cái và ngón trỏ. Giữ nắm tay để đóng thiệp.</small></div></li></ul>
+<li><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg><div><strong>Mở lời chúc</strong><small>Chạm vào quà trên cây, ông già Noel, gấu bông hoặc chấm vàng trên quả cầu. Khi dùng camera, trỏ vào món quà rồi chụm ngón cái và ngón trỏ. Giữ nắm tay để đóng thiệp.</small></div></li></ul>
 <p class="hint">Camera và video được xử lý ngay trên thiết bị. Dùng phím mũi tên để xoay cây và phím Esc để trở về.</p>
 <button type="button" id="replay" class="small-btn guide-bottom">Xem lại mở đầu</button>
 <button type="button" id="guideClip" class="small-btn guide-bottom">Chọn video cử chỉ</button> <button class="small-btn guide-bottom" data-close="guideDialog">Đã hiểu</button></div></dialog>
@@ -147,7 +147,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <dialog id="giftDialog" aria-labelledby="wishTitle" aria-describedby="wishText"><div class="wish-sheet">
 <button class="round wish-close" data-close="giftDialog" aria-label="Đóng thiệp"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
 <div class="parcel" aria-hidden="true"><span class="parcel-lid"><i></i></span></div>
-<p class="wish-label">Một món quà Giáng sinh</p><h2 id="wishTitle">Bình an</h2><p id="wishText"></p>
+<p class="wish-label">Một lời gửi cậu</p><h2 id="wishTitle"></h2><p id="wishText"></p>
 <button class="small-btn" data-close="giftDialog">Đóng thiệp</button></div></dialog>
 <script src="src/app.js"></script>
 <!-- Vendor notices in vendor/NOTICES.txt -->

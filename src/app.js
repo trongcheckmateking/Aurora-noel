@@ -429,7 +429,7 @@ for(let row=0;row<6;row++){
     beads.push({...floating(p),row,size,beacon:i%4===0});
   }
 }
-for(let i=0;i<160;i++)dust(polar(between(0,.031),between(0,TAU),between(-.151,.021)),'wood',between(.0016,.003));
+for(let i=0;i<160;i++)dust(polar(between(0,.031),between(0,TAU),between(-.151,.006)),'wood',between(.0016,.003));
 for(let i=0;i<220;i++){
   const a=Math.floor(random()*10),r=a%2?.02:.048,k=between(.1,1);
   const pt=polar(r,a*Math.PI/5-Math.PI/2,0),next=polar(.068-r,(a+1)*Math.PI/5-Math.PI/2,0);
@@ -440,7 +440,7 @@ for(let i=0;i<255;i++){
   flakes.push({u:random(),v:random(),depth:random()**2,phase:between(0,TAU)});
 }
 for(const side of [-1,1])for(let i=0;i<130;i++){
-  dust({x:side*.172+between(-.095,.095),y:between(-.093,.032),z:0},'parcel',between(.0018,.0042));
+  dust({x:side*.178+between(-.095,.095),y:between(-.108,.017),z:0},'parcel',between(.0018,.0042));
 }
 const decorations=[...ornaments,...gifts];
 let cYaw=1,sYaw=0,orbRadius=1,orbY=0;
@@ -609,7 +609,7 @@ function atTheFoot(solid){
     let last=null;
     for(let i=0;i<=13;i++){
       const t=i/13,r=.0305+row*.0045;
-      const x=CX+S*r*(2*t-1),y=BY+S*(-.071+row*.045+.024*t+.008*Math.sin(Math.PI*t));
+      const x=CX+S*r*(2*t-1),y=BY+S*(-.072+row*.036+.021*t+.006*Math.sin(Math.PI*t));
       if(last)strand(last.x,last.y,x,y,Math.max(.8,.002*S),bronze,.94*opacity);
       if(i%3===1)lightAt({x,y},Math.max(1.1,S*.00285),row*4+i*.33,opacity);
       last={x,y};
@@ -620,34 +620,36 @@ function atTheFoot(solid){
   for(const sign of [-1,1]){
     for(let i=0;i<3;i++){
       const u=sign*(.021+.008*i);
-      painter.stamp(sprays[2*i+1].dry,CX+S*u,BY+.015*S,.051*S,.022*S,
+      painter.stamp(sprays[2*i+1].dry,CX+S*u,BY,.051*S,.022*S,
         (sign===1?0:Math.PI)-sign*(.16+.31*i),opacity,.88);
     }
     for(let i=0;i<3;i++){
       const w=.010*S;
-      painter.stamp(baubles[0],CX+S*sign*(.020+i*.007),BY+(.016-(i%2)*.006)*S,w,w,0,opacity);
+      painter.stamp(baubles[0],CX+S*sign*(.020+i*.007),BY+(.001-(i%2)*.006)*S,w,w,0,opacity);
     }
   }
   for(let i=0;i<friends.length;i++){
     const tile=friends[i],side=i?1:-1;
     const h=S*(i?.161:.166),w=h*tile.w/tile.h;
-    const x=CX+S*(side*.172+slide),floor=BY+S*(.046+side*.003*Math.sin(angle));
+    const x=CX+S*(side*.178+slide),floor=BY+S*(.031+side*.003*Math.sin(angle));
     const y=floor-h*.5;
     painter.stamp(softBlack,x,floor-.011*S,w*1.48,h*.29,0,opacity*.98);
     painter.stamp(honey,x,y,w*1.19,h*1.24,0,opacity*.22);
     painter.stamp(tile,x,y,w,h,0,opacity);
     const glintX=x+w*(i?-.23:.234),glintY=y+h*(i?.36:-.064);
     lightAt({x:glintX,y:glintY},Math.max(1.3,S*(i?.003:.0044)),1.41+i*1.26,opacity);
-    if(opacity>.7)giftHits.push({id:i?3:0,x,y,size:h*1.14,sin:0,cos:1});
+    const id=i?3:0;
+    if(hoveredGift===id)painter.stamp(flare,glintX,glintY,h*.52,undefined,.22,opacity);
+    if(opacity>.7)giftHits.push({id,x,y,size:h*1.14,sin:0,cos:1});
   }
 }
 function growTree(solid){
   if(!solid)return;
   const foot=solid*reveal(0);
-  painter.stamp(softBlack,CX,BY+S*.028,S*.90,S*.12,0,foot*.75);
-  painter.stamp(warm,CX,BY+.02*S,S*.48,S*.094,0,foot*.24);
-  painter.stamp(softBlack,CX,BY+S*.023,S*.29,S*.046,0,foot*.94);
-  painter.stamp(trunk,CX,BY-S*.077,S*.146,S*.228,0,foot);
+  painter.stamp(softBlack,CX,BY+S*.013,S*.90,S*.12,0,foot*.75);
+  painter.stamp(warm,CX,BY+.005*S,S*.48,S*.094,0,foot*.24);
+  painter.stamp(softBlack,CX,BY+S*.008,S*.29,S*.046,0,foot*.94);
+  painter.stamp(trunk,CX,BY-S*.0845,S*.146,S*.213,0,foot);
   if(solid===1&&opening===1&&painter.foliage){
     painter.foliage();return;
   }
@@ -669,6 +671,15 @@ function renderSprays(solid,brush){
         if(snowCover>0)brush.stamp(tile.snow,x+sign*S*ww*.32,y-S*.003,S*.068,S*.037,r,a*snowCover*.87,.88);
       }
     }
+  }
+  // Drooping inner branches soften the junction between the crown and the trunk.
+  for(let i=0;i<11;i++){
+    const t=(i-5)/5,turn=.025*Math.sin(angle*2+i);
+    const x=CX+S*(.089*t+turn*.24),y=BY-S*(.140+.027*t*t+turn*.095);
+    const tilt=Math.PI/2-t*.92+turn;
+    const tile=sprays[(i*5)%sprays.length],a=solid*reveal(-.14);
+    brush.stamp(tile.dry,x,y,.114*S,.065*S,tilt,a,.74,evergreen.heat);
+    if(snowCover>.05)brush.stamp(tile.snow,x,y-.003*S,.114*S,.065*S,tilt,a*snowCover*.86,.84);
   }
   for(const b of branches)b.depth=b.tip.z*cYaw-b.tip.x*sYaw;
   branches.sort((a,b)=>a.depth-b.depth);
@@ -869,91 +880,91 @@ function drawFrame(now){
 }
 
 const wishes=[
-  ['Bình an','Mong tối nay bạn có một bữa cơm nóng, một cuộc gọi thân quen và đủ thời gian ngồi lại thật lâu.'],
-  ['Đoàn viên','Chúc con đường về nhà của bạn mùa này có người đứng đợi ở cuối đường.'],
-  ['Một điều bất ngờ','Mong điều khiến bạn vui nhất Giáng sinh này đến từ một nơi bạn chẳng hề nghĩ tới.'],
-  ['Bạn bè','Chúc nhóm bạn cũ của bạn hẹn được một buổi đủ mặt, kể lại chuyện xưa rồi cười như ngày ấy.'],
-  ['Thảnh thơi','Tặng bạn một tối được ngủ sớm, để dành mọi việc còn dang dở cho một ngày có nắng.'],
-  ['Can đảm','Mong bạn tìm được can đảm để nói lời thương, gửi lá đơn ấy, hay bắt đầu điều mình vẫn ấp ủ.'],
-  ['Một mùa ấm','Chúc bạn gặp được người luôn nhớ bạn uống gì và biết khi nào bạn chỉ cần một cái ôm.'],
-  ['Phép màu nhỏ','Ước gì sáng mai khi thức dậy, bạn nhận được đúng dòng tin nhắn mình đã chờ.'],
-  ['Đêm có nhạc','Chúc bạn nghe lại một bài hát cũ và nhớ ra một kỷ niệm đẹp tưởng đã quên.'],
-  ['Đi xa','Nếu đang đón Noel xa nhà, mong một giọng nói quen bên kia điện thoại kéo khoảng cách lại thật gần.'],
-  ['Tin vui','Mong món quà tiếp theo bạn mở là tin vui về điều bạn đã âm thầm cố gắng suốt năm.'],
-  ['Niềm vui bé xíu','Tặng bạn miếng bánh ngon nhất trên bàn và quyền chọn bài nhạc Giáng sinh đầu tiên.'],
-  ['Dịu dàng','Chúc bạn dành cho chính mình chút dịu dàng vẫn thường dành cho người khác.'],
-  ['Một cuộc hẹn','Mong lời hẹn “khi nào rảnh mình gặp” sớm trở thành hai chiếc ghế cạnh nhau.'],
-  ['Khởi đầu','Chúc điều còn nằm trên trang nháp của bạn năm nay sẽ có một khởi đầu thật đẹp.'],
-  ['Ngôi sao nhỏ','Nếu hôm nay hơi khó khăn, mong ánh đèn đầu tiên bạn thấy trên đường về đủ làm bạn mỉm cười.'],
-  ['Căn bếp','Chúc căn bếp nhà bạn thơm mùi món yêu thích và rộn tiếng người hỏi “ăn thêm chút nữa nhé?”.'],
-  ['Mùa sau','Mong năm tới khi nhìn lại tấm ảnh Noel hôm nay, bạn sẽ nói: “Hôm ấy tụi mình vui thật.”'],
-  ["Chiếc khăn", "Gửi bạn một chiếc khăn thật dài, đủ quấn thêm một vòng cho người đang đi cạnh."],
-  ["Cốc sô-cô-la", "Chúc bạn một tối có sô-cô-la nóng, kẹo dẻo nổi đầy cốc và một bộ phim được xem đến hết."],
-  ["Lời hồi âm", "Cầu mong chiếc điện thoại bỗng sáng lên với dòng chữ “Tớ cũng nhớ cậu”."],
-  ["Điều ước", "Hãy nghĩ tới một điều trước khi đóng thiệp này. Tớ mong đến Giáng sinh sau, cậu đã có nó trong tay."],
-  ["Tan ca", "Chúc bạn có một hôm tan làm đúng giờ, vừa kịp ngắm thành phố lên đèn."],
-  ["Tấm vé", "Mong trong năm mới bạn sẽ cầm tấm vé đến nơi từng chỉ được ngắm qua màn hình."],
-  ["Ngày của bạn", "Ước gì có một ngày bạn được tự chọn hết, từ giờ thức dậy đến món tráng miệng sau bữa tối."],
-  ["Lời cảm ơn", "Cảm ơn bạn đã đi cùng tớ qua một đoạn đường năm nay. Có bạn, đoạn ấy vui hơn nhiều."],
-  ["Góc nhỏ", "Chúc bạn tìm được một góc ngồi vừa ý bên cửa sổ, nơi có thể thả lỏng vai và ngắm trời một lúc."],
-  ["Món quà bí mật", "Có người đã mỉm cười khi nghĩ đến bạn hôm nay. Bật mí nhé, người đó vừa viết tấm thiệp này."],
-  ["Gặp lại", "Mong hai đứa sớm có một buổi gặp mà câu đầu tiên là “Sao lâu thế rồi mới gặp nhau!”."],
-  ["Một ngày nắng", "Tặng bạn chút nắng đầu ngày, vừa đủ hong khô đôi giày và làm ấm ban công."],
-  ["Giấc mơ", "Chúc bạn đêm nay mơ một giấc thật hay, sáng mai vẫn nhớ đủ để kể cho người mình thích."],
-  ["Về nhà", "Mong lúc bạn mở cửa, có ánh đèn trong bếp và một giọng nói hỏi “Về rồi hả con?”."],
-  ["Hẹn mùa đông", "Lần tới được đi ngắm đèn Noel cùng nhau, tớ sẽ để cậu chọn con đường đẹp nhất."],
-  ["Ngày nghỉ", "Chúc bạn một buổi sáng thức dậy vì đã ngủ đủ, nghe ngoài cửa sổ có tiếng chim."],
-  ["Tự hào", "Nhớ lại một việc khó mình đã làm được năm nay nhé. Bạn xứng đáng tự hào về nó."],
-  ["Tuyết đầu mùa", "Tặng cậu bông tuyết đầu tiên rơi trên cây thông này. Mấy bông tiếp theo cũng là của cậu luôn."],
-  ["Đồng đội", "Chúc lần tới bạn nói “Tớ có một ý tưởng”, sẽ có người hào hứng đáp “Làm chung đi!”."],
-  ["Một cái ôm", "Nếu mình đang ở gần nhau, chắc tớ đã ôm cậu một cái thật lâu trước khi nói Giáng sinh vui vẻ."],
-  ["Khoảng lặng", "Mong đêm nay bạn tìm được vài phút yên tĩnh để nghe trọn bài nhạc mình yêu."],
-  ["Vị ngọt", "Chúc bạn bóc được quả quýt thật ngọt và có người ngồi cạnh để chia đôi."],
-  ["Chuyện nhỏ", "Tớ thích nghe bạn kể những chuyện lặt vặt trong ngày. Sang năm kể tiếp cho tớ nhé."],
-  ["Lời xin lỗi", "Mong một lời xin lỗi chân thành đến đúng lúc, để hai người lại có thể ngồi cùng bàn."],
-  ["Tình cờ", "Chúc bạn tình cờ gặp đúng người, đúng lúc, ở một nơi chẳng ai ngờ tới."],
-  ["Cùng nhau", "Ước gì lịch của tụi mình sớm trống cùng một tối. Tớ đã nghĩ ra chỗ ăn rồi."],
-  ["Sớm mai", "Mong ngày mai bắt đầu bằng mùi cà phê thơm và một tin vui bé xíu."],
-  ["Hạnh phúc", "Chúc bạn nhận ra mình đang hạnh phúc ngay khi khoảnh khắc ấy còn ở đây."],
-  ["Cánh cửa", "Mong có một cánh cửa mở ra sau lần bạn lấy hết can đảm gõ thử."],
-  ["Điều giản dị", "Tặng bạn một tối có chăn êm, gối mát và tâm trí đủ yên để ngủ ngon."],
-  ["Bạn đường", "Chúc bạn có người sẵn lòng đi chậm lại để cả hai cùng ngắm một hàng cây lên đèn."],
-  ["Đúng lúc", "Mong có ai đó hỏi thăm vào đúng ngày bạn cần được lắng nghe nhất."],
-  ["Tò mò", "Chúc năm tới bạn học được một điều khiến mình háo hức khoe ngay với bạn thân."],
-  ["Sức khỏe", "Mong cả nhà bạn có thật nhiều năm khỏe mạnh để còn ngồi kể đi kể lại những chuyện vui cũ."],
-  ["Túi đầy sao", "Nếu nhặt được sao trên trời, tớ sẽ bỏ vài ngôi vào túi áo cậu để dành cho những ngày nhiều mây."],
-  ["Bài hát quen", "Chúc bạn bắt gặp bài hát yêu thích trong một quán nhỏ và nghe mọi người cùng hát đoạn điệp khúc."],
-  ["Thư tay", "Mong một ngày bạn mở hộp thư và nhận được một lá thư viết tay có tên mình thật nắn nót."],
-  ["Tự thưởng", "Hôm nay bạn được phép chọn miếng bánh có nhiều kem nhất. Tớ đã để dành phần đó rồi."],
-  ["Người thương", "Mong bạn luôn cảm thấy mình được thương, kể cả vào những ngày tóc rối và chẳng có gì hay để kể."],
-  ["Sẻ chia", "Chúc những điều vui của bạn tìm được người cùng cười, những điều buồn tìm được một bờ vai."],
-  ["Một chuyến đi", "Mong năm mới có một chuyến đi đủ xa để bạn nhớ nhà và đủ vui để muốn quay lại."],
-  ["Bếp lửa", "Chúc bữa ăn ngày lễ đủ đông để phải kê thêm ghế, đủ ấm để chẳng ai muốn đứng lên."],
-  ["Đêm sao", "Tối nay, nếu cùng nhìn thấy một ngôi sao, mình cứ coi như đang đứng cạnh nhau nhé."],
-  ["Tiếng cười", "Ước gì năm tới tụi mình lại có một trận cười đến đau bụng vì một câu chuyện rất ngớ ngẩn."],
-  ["Nhịp riêng", "Chúc bạn có đủ thời gian để làm một việc mình thích theo nhịp của riêng mình."],
-  ["Lần đầu", "Mong lần đầu thử sức với điều mới sẽ thành câu chuyện thật vui để bạn kể vào mùa đông tới."],
-  ["Năm mới", "Chúc trang đầu tiên của cuốn lịch mới có một ngày được khoanh tròn vì điều bạn mong đợi."],
-  ["Những ngày mưa", "Mong ngày mưa nào bạn cũng có ô, hoặc có người chịu đi chung dưới một chiếc ô nhỏ."],
-  ["Kỷ niệm", "Có những tối bình thường rồi sẽ thành kỷ niệm rất quý. Tớ mong tối nay là một tối như thế."],
-  ["Một chút may", "Chúc bạn qua toàn đèn xanh trên đường tới cuộc hẹn mà mình mong nhất."],
-  ["Chiếc chuông", "Ting! Đây là tiếng chuông báo một điều dễ thương đang trên đường đến với bạn."],
-  ["Muộn một chút", "Nếu điều ước vẫn đang trên đường tới, mong thời gian chờ cũng có nhiều niềm vui."],
-  ["Ở đây", "Cảm ơn cậu đã dừng lại mở món quà này. Chúc cậu luôn có một nơi thấy mình thuộc về."],
-  ["Đêm Giáng sinh", "Từ phía bên này màn hình, tớ chúc cậu một mùa Noel thật ấm. Hẹn gặp lại dưới cây thông năm sau nhé!"]
+  ["Điều ước nhỏ", "Ông già Noel hỏi\nTớ còn ước gì không.\nTớ viết tên cậu xuống,\nKhoanh tròn chữ bình an."],
+  ["Khăn len", "Tớ đan dư một đoạn,\nĐâu phải tại mùa đông.\nChỉ là khi gió nổi,\nCậu có muốn quàng chung?"],
+  ["Chậm một nhịp", "Mong đêm nay chuông đổ\nChậm hơn thường lệ thôi,\nĐể câu vừa định nói\nKịp tìm đường lên môi."],
+  ["Gấu bông", "Gấu có hai tay ngắn,\nÔm sao hết mùa đông?\nNếu cậu còn hơi lạnh,\nCho tớ góp tay không?"],
+  ["Tuyết đầu mùa", "Phố mình không có tuyết,\nTớ cắt giấy thay trời.\nCậu chìa tay ra nhé,\nMùa đông sắp sửa rơi."],
+  ["Nửa chiếc bánh", "Bánh gừng hình trăng khuyết,\nCậu bẻ nửa cho tớ.\nLạ chưa, vừa chia đôi,\nĐêm bỗng tròn hơn trước."],
+  ["Áo khoác", "Trong túi áo bên trái\nTớ giấu một vì sao.\nMong tay cậu tìm thấy\nVào ngày trời thấp nhất."],
+  ["Bên hiên", "Chúc cậu về đến ngõ\nVừa khi trăng lên cao.\nBếp còn vùi khoai mật,\nHiên còn thơm hoa cau."],
+  ["Hộp nhạc", "Có một bài Giáng sinh\nTớ chỉ thuộc đoạn cuối.\nCậu hát từ đầu nhé,\nĐể mình còn hát chung."],
+  ["Tấm thiệp", "Tớ viết “Mừng Giáng sinh”,\nHết veo một dòng mực.\nCòn ba dòng để trống,\nCậu đọc bằng tim nhé."],
+  ["Đèn cuối phố", "Chúc cậu đi thật xa,\nGặp muôn vàn ánh sáng.\nKhi về, đèn trước ngõ\nVẫn là đèn thân quen."],
+  ["Màu đỏ", "Chẳng biết do khăn đỏ\nHay bởi má ai hồng,\nMà qua ô cửa kính\nXuân về ngay giữa đông."],
+  ["Chừa chỗ", "Quán quen đông đến thế,\nTớ vẫn kéo ghế ra.\nMong chiều nay có người\nĐi ngang rồi ghé qua."],
+  ["Hai chiếc vé", "Phim Giáng sinh chiếu muộn,\nVé tớ mua thành đôi.\nNếu ai kia thắc mắc,\nĐổ tại mùa đông thôi."],
+  ["Mật khẩu", "Nhà tớ không có khóa,\nCửa gỗ hơi khó lay.\nCậu cứ cười một cái,\nCó người ra mở ngay."],
+  ["Sao băng", "Thấy sao băng, tớ ước\nCậu gặp người cậu thương.\nRồi tớ đi chậm lại,\nChờ cậu ngay bên đường."],
+  ["Hẹn mùa sau", "Cất giùm tớ quả châu\nVào ngăn bàn nhỏ nhất.\nNăm sau tớ sang lấy,\nNhớ đừng trả sớm nha."],
+  ["Cùng đường", "Từ nhà thờ về phố\nCó lối tắt qua sân.\nMong đêm nay hai đứa\nCùng quên đường một lần."],
+  ["Bản nháp", "Đêm nay tớ viết thư,\nDài bằng mùa gió lạnh.\nĐến khi gửi, chỉ còn\n“Cậu ăn gì chưa đấy?”"],
+  ["Chiếc ô", "Đêm Giáng sinh mưa bụi,\nÔ nghiêng về phía cậu.\nMong cậu đừng nhìn thấy\nVai áo nào sẫm hơn."],
+  ["Hạt dẻ", "Mỗi lần chia hạt dẻ,\nCậu luôn nhận phần hơn.\nMong cậu đừng học đếm\nVào những ngày trời đông."],
+  ["Vô tình", "Tớ tình cờ ngang ngõ,\nTình cờ mang hoa theo.\nChỉ riêng màu cậu thích\nLà tớ lựa từ chiều."],
+  ["Thêm một bến", "Xe sắp qua nhà tớ,\nChuyện cậu còn dở dang.\nBác tài ơi, cứ chạy,\nCho cháu thêm một trạm."],
+  ["Khoảng cách", "Hai đầu khăn cách biệt,\nMỗi đầu một bàn tay.\nMong trời se thêm chút,\nKhăn ngắn lại đêm nay."],
+  ["Ngủ ngon", "Mong cậu đêm nay ngủ\nYên như hạt dưới đồng.\nSáng ra vừa mở mắt,\nThấy mầm xanh trong lòng."],
+  ["Ngày nghỉ", "Mai chuông vừa reo sáng,\nCứ kéo chăn lên thôi.\nTớ dặn ngày chủ nhật\nĐi nhón chân qua rồi."],
+  ["Nhẹ tênh", "Gió hong khô tà áo,\nNắng hong thơm mái đầu.\nTớ xin làm chút nắng\nNơi lòng cậu mưa lâu."],
+  ["Ngọn nến", "Nến nghiêng vì gió lùa,\nTay người khum làm cửa.\nChúc cậu qua ngày khó\nCó bàn tay che lửa."],
+  ["Bờ vai", "Nếu hôm nay mỏi quá,\nCậu ngồi xuống bên này.\nChẳng cần tìm câu chuyện,\nCứ tựa vào vai đây."],
+  ["Hơi thở", "Thở lên ô kính lạnh,\nVẽ nụ cười thật to.\nMong làn hơi tan hết\nMang theo cả âu lo."],
+  ["Căn phòng", "Chúc cậu một căn phòng\nĐủ yên nghe lá rụng,\nĐủ ấm để mùa đông\nGõ cửa rồi đi luôn."],
+  ["Trang mới", "Gấp trang buồn lại nhé,\nKẹp vào một nhành thông.\nMai vô tình mở lại,\nChỉ còn hương mùa đông."],
+  ["Lưng chừng", "Leo nửa đồi, cậu nghỉ,\nMây ngồi xuống cạnh bên.\nMong cậu còn rảnh rỗi\nĐặt cho mây cái tên."],
+  ["Sau mưa", "Mưa vừa thôi ngoài ngõ,\nChim đã thử một lời.\nMong lòng cậu cũng thế,\nTạnh rồi, lại hát chơi."],
+  ["Gửi muộn", "Có niềm vui đến trễ,\nNhư thư lạc chuyến tàu.\nMong sáng mai thức dậy,\nThư nằm ngay bên gối."],
+  ["Vá trời", "Đêm có vài chỗ rách,\nSao khâu bằng chỉ vàng.\nMong lòng cậu cũng được\nVá bằng điều dịu dàng."],
+  ["Về nhà", "Chúc cậu vừa đến ngõ\nĐã nghe tiếng trong nhà,\nChưa kịp đưa tay gõ\nĐã có người chạy ra."],
+  ["Bữa tối", "Mong cậu về đến cửa\nVừa lúc dọn mâm cơm.\nCó người vờ giận dỗi\nMà phần toàn món ngon."],
+  ["Mùi áo", "Mong sau ngàn dặm gió\nCậu vẫn nhận ra nhà\nQua mùi nắng nằm lại\nTrên vai áo của ba."],
+  ["Cuộc gọi", "Chúc cậu đêm xa xứ\nVừa kịp nhấc máy lên\nĐã nghe nguyên căn bếp\nXôn xao gọi đúng tên."],
+  ["Thêm đôi đũa", "Mâm cơm thêm đôi đũa,\nCửa nhà cứ mở thôi.\nMong người xa kịp đến\nTrước khi nồi cơm sôi."],
+  ["Vạch phấn", "Mong ngày về nhà cũ,\nCậu gặp lại trên tường\nMấy hàng ghi chiều cao\nBằng nét tay người thương."],
+  ["Bạn cũ", "Chúc một ngày cuối tháng,\nCả nhóm lại ngồi gần.\nChuyện xưa vừa kể nửa,\nĐã cười như lần đầu."],
+  ["Bức ảnh", "Mong bức hình năm tới\nCó đủ cả nhà mình.\nNgười bao mùa bấm máy\nCũng cười trong khung hình."],
+  ["Đôi tất", "Chúc đôi tất đêm nay\nSáng mai đầy kẹo ngọt.\nVà đứa trẻ trong cậu\nVẫn reo lên đầu tiên."],
+  ["Chuyến cuối", "Tàu đêm qua bao tỉnh,\nĐèn nối đèn thành dây.\nMong sân ga cuối chặng\nCó người đang vẫy tay."],
+  ["Dư âm", "Chuông nhà thờ đã dứt,\nTiếng cười còn lan xa.\nChúc Giáng sinh năm tới\nVẫn đông vui một nhà."],
+  ["Lửa nhỏ", "Mong người hay nhóm lửa\nTrong những chiều đông dài\nĐêm nay ngồi đọc sách,\nCó trà thơm kề tay."],
+  ["Hạt mầm", "Có hạt nằm im lắm\nSuốt một mùa đông dài.\nChúc điều cậu vun xới\nBất ngờ xanh sáng mai."],
+  ["Lần đầu", "Nốt đầu còn run rẩy,\nNốt sau đã thành lời.\nMong cậu vì yêu hát\nMà cứ hát, cậu ơi."],
+  ["Chìa khóa", "Mong tay cậu một ngày\nXoay khẽ chìa trong ổ,\nMở ra căn nhà nhỏ\nTừng vẽ bên lề thơ."],
+  ["Xa hơn", "Con diều nằm trong tủ\nVẫn nhớ tiếng gió reo.\nMong ngày cậu mở cửa,\nCả trời xanh ùa theo."],
+  ["Đèn bàn", "Những đêm đèn còn thức,\nTrang vở biết cả rồi.\nMong ngày cầm tin tốt\nCậu cười đến quên lời."],
+  ["Sân khấu", "Trước khi rèm nhung mở,\nNếu còn run đôi tay,\nNhìn hàng ghế đầu nhé,\nTớ ngồi từ chiều nay."],
+  ["Nét chì", "Ngoài đường viền bút chì\nCòn nguyên trang giấy trắng.\nChúc cậu dám tô tràn\nMột màu vàng như nắng."],
+  ["Lịch mới", "Chúc tờ lịch năm mới\nGiữa trăm cuộc hẹn dài\nCòn vài ô bỏ trống\nCho chuyến đi ngày mai."],
+  ["Qua cầu", "Mong cậu sang bờ mới\nBước chân nhẹ như mây.\nQuay về nhìn sông cũ,\nThấy mình đã đi xa."],
+  ["Cánh buồm", "Buồm chưa ra khỏi bến,\nGió đã tìm đến nơi.\nMong khi cậu sẵn sàng,\nBiển vừa lên nắng mới."],
+  ["Vườn riêng", "Mai vàng chờ Tết đến,\nSen đợi hạ mới hồng.\nCậu cứ theo mùa cậu,\nHoa có vội gì không?"],
+  ["Thành thật", "Giữa bao lời chúc lớn,\nTớ giữ một điều thôi.\nMong đời cậu sau này\nGiống điều cậu thầm muốn."],
+  ["Cực quang", "Trời buông khăn lụa biếc,\nHai đầu ở hai nơi.\nMong bên kia cậu cũng\nVừa ngẩng lên như tớ."],
+  ["Hai chòm sao", "Bảo Bình nghiêng bình nước,\nBạch Dương ghé lại gần.\nMong hai miền xa ấy\nChung bầu trời trước sân."],
+  ["Trăng non", "Trăng non như chiếc võng\nMắc ngang trời tháng Chạp.\nChúc cậu đêm an giấc\nGiữa ngàn sao ru êm."],
+  ["Đi chung", "Nếu mai trời đổ tuyết,\nMình đi thật chậm thôi.\nĐể khi ngoảnh đầu lại,\nDấu chân nào cũng đôi."],
+  ["Chút nắng", "Tớ nhờ chiều phương Nam\nGói nắng vào phong bì.\nKhi nào trời trở lạnh,\nCậu bóc ra dùng đi."],
+  ["Dây đèn", "Dây đèn dài trăm bóng,\nCậu chạm, cả cây bừng.\nCó người ngoài khung cửa\nCũng sáng theo một chút."],
+  ["Bí mật", "Cậu ghé tai gần nhé,\nCây thông vừa kể rằng\nCó người treo nỗi nhớ\nTrong từng chiếc nơ vàng."],
+  ["Hai chữ", "Ước gì mùa đông tới,\nCậu kể chuyện đường xa,\nChỗ ngày xưa xưng “tớ”\nBỗng đổi thành “chúng ta”."],
+  ["Tàn tiệc", "Khi phố phường tắt nhạc,\nCây thông thôi nhấp nháy,\nMong còn người ở lại\nGỡ từng nút dây đèn."],
+  ["Tháng sau", "Cây thông rồi sẽ cất,\nNơ đỏ rồi sẽ phai.\nMong lời “Ngủ ngon nhé”\nCòn qua tháng Giêng dài."],
+  ["Giao mùa", "Đêm cuối năm thật ngắn,\nMong cậu kịp mỉm cười.\nĐể nụ cười năm cũ\nChạy sang năm mới chơi."],
+  ["Mùa sau nữa", "Tớ ước gì sang năm\nMình chẳng cần hẹn trước.\nCứ đến mùa thông biếc,\nTự khắc tìm thấy nhau."]
 ];
 const giftHits=[];
-let hoveredGift=null, nextGift=0;
+let hoveredGift=null;
 function openGift(id){
+  if(!Number.isInteger(id)||!gifts[id])return;
   finishOpening();
   if(!$('giftDialog').open&&!$('guideDialog').open){
-    const [title,text]=wishes[id%wishes.length];
+    const [title,text]=wishes[id];
     $('wishTitle').textContent=title;$('wishText').textContent=text;
     $('giftDialog').style.setProperty('--wrap',['#b84d54','#397f6b','#a98045','#557c98','#9c8469','#93485a'][gifts[id].color]);
-    nextGift=(id+1)%gifts.length;$('giftDialog').showModal();
+    $('giftDialog').showModal();
   }
 }
-$('openGift').onclick=()=>openGift(nextGift);
 const treeHint=$('intro').innerHTML;
 function setMode(n){
   spreadTarget=n==='burst'?1:0;
@@ -1227,17 +1238,23 @@ function paintHand(hand){overlay.clearRect(0,0,200,150);if(!hand)return;
   overlay.lineWidth=1.6;overlay.strokeStyle='#e9d495';for(const line of chains){overlay.beginPath();line.forEach((j,i)=>i?overlay.lineTo(hand[j].x*200,hand[j].y*150):overlay.moveTo(hand[j].x*200,hand[j].y*150));overlay.stroke()}
   overlay.fillStyle='#f8ead1';for(const p of hand){overlay.beginPath();overlay.arc(p.x*200,p.y*150,2,0,TAU);overlay.fill()}
 }
+// Keep the selected parcel steady while the index finger bends toward the thumb.
+let pinchTarget=null;
 let openOrigin=null,lastHandFrame=0,fistOrigin=null,fistStartYaw=0;
 function handEvent(result,now){
   const step=Math.min(.12,(now-lastHandFrame)/1000);lastHandFrame=now;
   const hand=result.landmarks?.[0];paintHand(hand);
-  if(!hand){openOrigin=fistOrigin=null;if(now-lastSeen>350){candidate=committed='none';hoveredGift=null;pointerX=pointerY=null;$('cursor').hidden=true;$('handLabel').textContent='Đưa tay vào khung'}return}
+  if(!hand){pinchTarget=null;openOrigin=fistOrigin=null;if(now-lastSeen>350){candidate=committed='none';hoveredGift=null;pointerX=pointerY=null;$('cursor').hidden=true;$('handLabel').textContent='Đưa tay vào khung'}return}
   lastSeen=now;const gesture=classify(hand,result.worldLandmarks?.[0],camVideo.videoWidth/(camVideo.videoHeight||1)||1);
   const x=clamp(((1-hand[8].x)-.08)/.84)*W,y=clamp((hand[8].y-.07)/.83)*H;
   pointerX=pointerX===null?x:mix(pointerX,x,.47);pointerY=pointerY===null?y:mix(pointerY,y,.47);
   const dialogOpen=$('guideDialog').open||$('giftDialog').open;$('cursor').hidden=dialogOpen;
   $('cursor').style.left=pointerX+'px';$('cursor').style.top=pointerY+'px';$('cursor').style.transform='translate(-50%,-50%)';
-  const pointedGift=dialogOpen?null:hitGift(pointerX,pointerY,mobile?10:13);
+  const underFinger=dialogOpen?null:hitGift(pointerX,pointerY,mobile?10:13);
+  if(gesture!=='pinch'||dialogOpen)pinchTarget=null;
+  else if(candidate!=='pinch')pinchTarget=underFinger;
+  else if(pinchTarget===null)pinchTarget=underFinger;
+  const pointedGift=pinchTarget??underFinger;
   hoveredGift=pointedGift;
   if($('cameraHelp').open||$('guideDialog').open||($('giftDialog').open&&gesture!=='fist')){committed=candidate='none';return}
   if(gesture==='fist'&&committed==='fist'&&!dialogOpen&&!spreadTarget){
@@ -1260,7 +1277,7 @@ function handEvent(result,now){
   const holdTime=$('giftDialog').open?450:155;
   if(now-candidateAt<holdTime||committed===gesture)return;
   committed=gesture;
-  $('handLabel').textContent={open:'Xòe tay · Bung hạt',fist:'Nắm tay · Tụ và xoay cây',pinch:pointedGift!==null?'Chụm ngón · Mở quà':'Chụm ngón · Thu cây',point:'Trỏ tay · Xoay hoặc chọn',spreadFingers:'Tách ngón · Bung cây'}[gesture];
+  $('handLabel').textContent={open:'Xòe tay · Bung hạt',fist:'Nắm tay · Tụ và xoay cây',pinch:pointedGift!==null?'Chụm ngón · Đọc thiệp':'Chụm ngón · Thu cây',point:'Trỏ tay · Xoay hoặc chọn',spreadFingers:'Tách ngón · Bung cây'}[gesture];
   if(gesture==='open'||gesture==='spreadFingers'){setMode('burst')}
   else if(gesture==='fist'){if($('giftDialog').open)$('giftDialog').close();setMode('tree')}
   else if(gesture==='pinch'){
@@ -1276,7 +1293,7 @@ function releaseCamera(){
   if(clipURL){camVideo.removeAttribute('src');camVideo.load();URL.revokeObjectURL(clipURL);clipURL=null}
   camMode='off';frameTime=-1;lastInference=-1000;
   preview.hidden=true;hoveredGift=null;paintHand(null);$('cursor').hidden=true;
-  openOrigin=fistOrigin=null;candidate=committed='none';lastSeen=0;dragYaw+=handYaw;handYaw=0;pointerX=pointerY=null;
+  pinchTarget=openOrigin=fistOrigin=null;candidate=committed='none';lastSeen=0;dragYaw+=handYaw;handYaw=0;pointerX=pointerY=null;
   $('camera').setAttribute('aria-pressed','false');$('cameraLabel').textContent='Bật camera';
 }
 function cameraHelp(message){

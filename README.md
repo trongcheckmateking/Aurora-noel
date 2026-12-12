@@ -1,6 +1,6 @@
 # Aurora-noel
 
-**Aurora Noël by Trọng** là một cây thông Giáng sinh tương tác dưới bầu trời cực quang. Kéo để xoay cây, tìm 72 lời chúc trong những hộp quà, hoặc xòe tay để cả cây bung thành một quả cầu ánh sáng.
+**Aurora Noël by Trọng** là một cây thông Giáng sinh tương tác dưới bầu trời cực quang. Kéo để xoay cây, tìm 72 bài thơ nhỏ trong những hộp quà, hoặc xòe tay để cả cây bung thành một quả cầu ánh sáng.
 
 ## Chạy trên máy tính
 
@@ -33,7 +33,7 @@ Gửi **`dist/Aurora-Noel-Globe.html`** cho người nhận. File đã chứa c�
 | Xoay cây và ngắm mặt phủ tuyết | Kéo ngang để xoay, kéo dọc để đổi góc nhìn. Có thể dùng phím mũi tên. | Nắm tay rồi di chuyển ngang. |
 | Bung thành quả cầu | Nhấn **Bung hạt** hoặc tách hai ngón trên màn hình. | Xòe bàn tay. |
 | Xoay quả cầu | Kéo ngang, dọc hoặc chéo rồi thả để cầu xoay theo đà. | Di chuyển lòng bàn tay đang xòe. |
-| Đọc lời chúc | Chạm hộp quà, ông già Noel, gấu bông, chấm vàng trên cầu hoặc **Mở quà**. | Trỏ ngón tay vào quà rồi chụm ngón cái và ngón trỏ. |
+| Đọc lời chúc | Chạm trực tiếp vào hộp quà, ông già Noel, gấu bông hoặc một chấm vàng trên quả cầu. | Trỏ ngón tay vào quà rồi chụm ngón cái và ngón trỏ. |
 | Tụ lại thành cây | Nhấn **Cây thông** hoặc chụm hai ngón trên màn hình. | Nắm tay. Giữ nắm tay để đóng thiệp đang mở. |
 
 - **Đèn** cho phép chọn Vàng ấm, Đa sắc hoặc Băng tuyết. Bật **Đèn tự nháy** để kéo thanh từ Chậm đến Nhanh. Tắt công tắc để đèn sáng đều.
@@ -55,13 +55,13 @@ Hình ảnh camera và video được xử lý trên thiết bị bằng MediaPi
 | Tệp | Nội dung |
 | --- | --- |
 | [index.html](index.html) | Tiêu đề, chữ ký, lời giới thiệu, bảng đèn và các hộp thoại |
-| [src/app.js](src/app.js) | Tìm `wishes` để sửa lời chúc, `lightSets` để đổi màu đèn, `turnBall` để sửa cách xoay, `classify` để xem nhận diện cử chỉ |
+| [src/app.js](src/app.js) | Tìm `wishes` để sửa tiêu đề và bốn dòng thơ của từng thiệp (xuống dòng bằng `\n`), `lightSets` để đổi màu đèn, `turnBall` để sửa cách xoay, `classify` để xem nhận diện cử chỉ |
 | [src/style.css](src/style.css) | Màu sắc, phông chữ và bố cục trên điện thoại |
 | [assets](assets) | Cực quang, quà, ông già Noel, gấu bông và phông chữ |
 | [vendor](vendor) | Mô hình, WebAssembly, mã chạy MediaPipe và thông tin giấy phép |
 | [build.py](build.py) | Ghép tất cả thành một file HTML duy nhất |
 
-Sau khi sửa, tải lại trang cục bộ, thử **Bung hạt → xoay → Mở quà → Cây thông** rồi chạy lại `python build.py`. Nếu đã cài Node.js, có thể kiểm tra cấu trúc trang, số lời chúc, dữ liệu nhận diện và hình cầu ở bảy kích thước màn hình.
+Sau khi sửa, tải lại trang cục bộ, thử **Bung hạt → xoay → chạm một chấm vàng → đóng thiệp → Cây thông** rồi chạy lại `python build.py`. Nếu đã cài Node.js, có thể kiểm tra cấu trúc trang, số lời chúc, dữ liệu nhận diện và hình cầu ở bảy kích thước màn hình.
 
 ```sh
 node --check src/app.js

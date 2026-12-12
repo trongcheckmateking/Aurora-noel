@@ -22,13 +22,17 @@ dialog{border:1px solid #54656a;border-radius:20px;background:#10242c;color:var(
 #giftDialog{--wrap:#a34e53;border:1px solid #baa875;border-radius:11px;color:#29392e;background:radial-gradient(ellipse at 50% 0%,#fff9dc,#f4e7c8 72%,#e4d6b6);box-shadow:0 20px 90px #001019aa,0 0 50px #c89e561f}
 #giftDialog::backdrop{background:#03131c83;backdrop-filter:blur(3px)}
 .wish-sheet{margin:8px;padding:39px 24px 29px;border:1px solid #ccb991;text-align:center}.wish-close{position:absolute;right:17px;top:17px;color:#425243;border-color:#adb299;width:37px;height:37px}
-.wish-label{font-size:12px;color:#635c3d;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}.wish-sheet h2{color:#254c42;font:italic 52px/.95 var(--serif)}
-#wishText{font-size:17px;line-height:1.6;margin:18px auto 20px;max-width:34ch;text-wrap:pretty}.wish-sheet .small-btn{margin:auto;color:#304c42;background:#e3dbc2;border:1px solid #a4a78c}
+.wish-label{font-size:12px;color:#635c3d;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}.wish-sheet h2{color:#22473e;font:italic clamp(30px,9.8vw,43px)/1.22 var(--serif);text-wrap:balance}
+#wishText{font:normal clamp(18px,5.7vw,23px)/1.48 var(--serif);color:#333726;white-space:pre-line;text-wrap:balance;margin:14px auto 23px}
+#wishText:before{content:'✦';display:block;color:#96743a;line-height:1;font-size:14px;margin-bottom:13px}
+.wish-sheet .wish-label{letter-spacing:.17em;color:#82632e}
+@media(max-height:560px){.wish-sheet{padding-block:14px}.wish-sheet .parcel{display:none}#wishText{margin:8px auto 14px;line-height:1.35}.wish-sheet .wish-label{margin:6px auto 4px}}
+.wish-sheet .small-btn{margin:auto;color:#304c42;background:#e3dbc2;border:1px solid #a4a78c}
 .parcel{position:relative;margin:20px auto 0;width:48px;height:35px;border-radius:3px;background:linear-gradient(90deg,transparent 39%,#edd69b 39% 53%,transparent 53%),linear-gradient(120deg,transparent,#0003),var(--wrap);box-shadow:0 5px 10px #695c3530}
 .parcel-lid{position:absolute;inset:-7px -3px auto;height:11px;background:linear-gradient(90deg,transparent 39%,#f5deb2 39% 55%,transparent 55%),var(--wrap);border-bottom:1px solid #0003;border-radius:2px;transform:translate(4px,-6px) rotate(9deg)}
 .parcel-lid i:before,.parcel-lid i:after{position:absolute;content:'';bottom:100%;width:13px;height:9px;border:2px solid #b48d48;border-radius:90% 65% 30% 50%;left:12px;transform:rotate(20deg)}.parcel-lid i:after{left:26px;transform:scaleX(-1) rotate(20deg)}
 @media(prefers-reduced-motion:no-preference){#giftDialog[open]{animation:unwrapCard .29s ease-out}#giftDialog[open] .parcel-lid{animation:liftLid .65s ease-out both}@keyframes unwrapCard{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes liftLid{0%,16%{transform:none}65%{transform:translate(5px,-12px) rotate(13deg)}100%{transform:translate(4px,-6px) rotate(9deg)}}}
-@media(max-width:470px){.dock button{gap:4px;padding-inline:5px}.wish-sheet{padding-inline:16px}}@media(max-width:365px){.dock button{font-size:12px}.dock:has(#openGift:not([hidden])) svg{display:none}}
+@media(max-width:470px){.dock button{gap:4px;padding-inline:5px}.wish-sheet{padding-inline:16px}}@media(max-width:365px){.dock button{font-size:12px}}
 
 
 
@@ -146,8 +150,6 @@ footer{height:clamp(94px,13.7vh,152px)}
   .shade{background:linear-gradient(0deg,#030f24f5,rgba(2,14,36,.74) 12%,transparent 29%,transparent 69%,#020d226b 80%,#03142ab0)}
   header{height:64px;gap:5px}
   .brand{font-size:clamp(23px,6.5vw,33px);gap:6px;letter-spacing:-.7px}.brand>svg{width:23px;height:23px}
-  
-  
   .head-tools{gap:6px}
   .guide,.sound,#focusView{height:38px;min-height:38px;width:38px;padding:0}
   .hero{width:100%;max-width:none;text-align:center;transform:none;top:69px;left:0}
@@ -161,8 +163,8 @@ footer{height:clamp(94px,13.7vh,152px)}
   .gold,.small-btn{min-height:44px;font-size:14px;padding:0 20px;gap:9px}
   .action-row .icon{width:18px;height:18px}
   footer{height:103px;gap:10px}
-  .dock{padding:4px;gap:1px;width:min(100%,470px)}
-  .dock button{gap:5px;padding:8px 5px;min-height:37px;font-size:13px}
+  .dock{padding:4px;gap:1px;width:min(100%,350px)}
+  .dock button{gap:5px;padding:8px 5px;min-height:38px;font-size:14px}
   .dock svg,.dock button svg{width:17px;height:17px}
   .count-title{font-size:10px;letter-spacing:.055em;margin:0}
   .time span{font-size:11px}.time b{font-size:15px}
@@ -173,9 +175,7 @@ footer{height:clamp(94px,13.7vh,152px)}
 }
 @media(max-width:400px){
   .brand{gap:4px}.brand>svg{width:19px;height:19px}.head-tools{gap:4px}
-  
   .guide,.sound,#focusView{width:35px;min-height:35px;height:35px}
-  .dock:has(#openGift:not([hidden])) svg{display:none}
 }
 @media(max-width:355px){
   .brand>svg,.count-title{display:none}
@@ -199,8 +199,8 @@ footer{height:clamp(94px,13.7vh,152px)}
   .head-tools{gap:3px}
 }
 @media(max-width:345px){.brand>svg{display:none}.head-tools{gap:2px}}
-@media(max-width:460px){.dock:has(#openGift:not([hidden])) svg{display:block}.dock button{gap:4px}}
-@media(max-width:345px){.dock:has(#openGift:not([hidden])) svg{display:none}}
+@media(max-width:460px){.dock button{gap:4px}}
+
 
 #switchLights svg{color:#ffd58a;filter:drop-shadow(0 0 6px #ffbd49ab)}
 #switchLights[data-lamp="1"] svg{color:#ff8484;filter:drop-shadow(0 0 6px #fd596f)}
