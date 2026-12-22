@@ -21,10 +21,9 @@ assert(gunzipSync(file('vendor/model.gz')).length > 1000000);
 const check = [
   region('const TAU=', 'const world='),
   region('function smooth(', 'function surface('),
-  'const sprays=Array(9).fill({});',
-  region('const branches=', 'const evergreen='),
-  region('function polar(', 'let pitch='),
-  region('function frameLayout(', 'function drawFrame('),
+  'let opening=1,dragYaw=0,yaw=.38;',
+  region('const gifts=[]', 'let pitch='),
+  region('function frameLayout(', 'function updateScene('),
   region('const wishes=', 'const giftHits='),
   `assert.equal(gifts.length,72);
   assert.equal(new Set(wishes.map(w=>w[1])).size,gifts.length);
@@ -56,7 +55,7 @@ const check = [
 ].join('\n');
 runInNewContext(check,{assert,console});
 
-// The only ways to open a card are selecting a gift directly or pinching over it.
+// Tap a gift to open its poem. Camera gestures control the globe and photos.
 assert(!ids.includes('openGift'));
 assert(!src.includes('nextGift'));
 const giftChecks = [
@@ -64,14 +63,25 @@ const giftChecks = [
   region('const wishes=', 'const treeHint='),
   region('function hitGift(', 'const touches='),
   region('function dist(', 'function paintHand('),
-  region('let pinchTarget=', 'let clipURL='),
+  region('const pickup=', 'function tickPickup('),
+  region('function drawIndex()', 'function stopShrink('),
+  region('let lastHandFrame=', 'let clipURL='),
   `const ui={};
   const $=id=>ui[id]??={open:false,style:{setProperty(){}},showModal(){this.open=true},close(){this.open=false}};
   const W=600,H=800,mobile=false,camVideo={videoWidth:640,videoHeight:480};
-  let lastSeen=0,committed='none',candidate='none',candidateAt=0,pointerX=null,pointerY=null,spreadTarget=0;
+  const PHOTO=1000,opening=1,touches=new Map(),viewer=$('photoDialog'),albumPanel=$('albumDialog');
+  const photos=[{data:'one'},{data:'two'},{data:'three'}],card={hidden:true},cardImage={removeAttribute(){}};
+  const world={classList:{remove(){}}},reel={shown:false},camMode='on';
+  let lastSeen=0,committed='none',candidate='none',candidateAt=0,spreadTarget=0;
+  let spin=0,flyX=0,flyY=0,deck=[],lastPick=null;
+  function clearMini(){}
+  function stopShrink(){}
+  function showRandomPhoto(){viewer.open=true}
+  function shrinkPhoto(){viewer.close()}
+  const shrinking=null;
   function finishOpening(){}
   function paintHand(){}
-  function setMode(mode){spreadTarget=Number(mode==='burst')}
+  function setMode(mode){clearPickup();spreadTarget=Number(mode==='burst')}
   const gifts=wishes.map((_,i)=>({color:i%6}));
   assert.equal(new Set(wishes.map(w=>w[0])).size,72);
   for(const [i,[title,poem]] of wishes.entries()){
@@ -86,24 +96,66 @@ const giftChecks = [
   giftHits.push({id:0,x:300,y:400,size:26,sin:0,cos:1});
   assert.equal(hitGift(300,400),0);
   assert.equal(hitGift(30,40),null);
-  // Synthetic landmark positions for a pinch. The fingertip moves off target
-  // before the recognition window ends. The original card should still open.
-  function pinch(x,time){
-    const hand=Array.from({length:21},()=>({x:.5,y:.76,z:0}));
-    hand[0].y=.9;hand[5].y=.7;hand[6].y=.6;hand[17].x=.68;
-    hand[8]={x,y:.485,z:0};hand[4]={x:x+.01,y:.485,z:0};
-    handEvent({landmarks:[hand]},time);
+  assert.equal(hitGift(30,40,13),null);
+  console.log('All 72 poems and gift selection OK.');
+
+  // Use mirrored landmarks to test both hands with the same state machine.
+  function pose(kind,mirror){
+    const hand=[];
+    function at(i,x,y){hand[i]={x:.5+(mirror?-1:1)*x*.2,y:.8-y*.2,z:0}}
+    at(0,0,0);
+    const folded=kind==='apartT'||kind==='closeT';
+    for(let j=0;j<4;j++){
+      const x=[-.5,-.16,.17,.5][j],y=[1.16,1.27,1.14,.99][j],b=5+j*4;
+      at(b,x,y);at(b+1,x*1.16,y+.4);
+      if(kind==='fist'||(folded&&j>0)){
+        at(b+2,x,1);at(b+3,x*.7,.76);
+      }else if(['grab','steady','release','closeT'].includes(kind)&&j===0){
+        at(b+2,-.88,1.48);at(b+3,-1.02,1.14);
+      }else{
+        at(b+2,x*1.28,y+.68);at(b+3,x*1.49,y+.98);
+      }
+    }
+    at(1,-.31,.35);at(2,-.62,.57);at(3,-.88,.86);
+    if(kind==='fist')at(4,0,.89);
+    else if(kind==='grab'||kind==='closeT')at(4,-1.01,1.07);
+    else if(kind==='steady')at(4,-1,.7);
+    else if(kind==='release')at(4,-1,.44);
+    else at(4,-1.27,1.12);
+    return hand;
   }
-  pinch(.5,100);
-  assert.equal($('giftDialog').open,false);
-  pinch(.43,185);pinch(.41,285);
-  assert.equal(hitGift(pointerX,pointerY,13),null);
-  assert.equal($('giftDialog').open,true);
-  assert.equal($('wishTitle').textContent,wishes[0][0]);
-  $('giftDialog').close();
-  handEvent({landmarks:[]},900);
-  pinch(.15,1000);pinch(.15,1190);
-  assert.equal($('giftDialog').open,false);
-  console.log('All 72 poem cards and simulated pinch selection OK.');`
+  let time=1000;
+  for(const mirror of [false,true]){
+    function send(kind,count=4){
+      const p=pose(kind,mirror);
+      assert.equal(classify(p,p,4/3),kind);
+      assert.equal(classify(p,null,1),kind);
+      while(count-->0)handEvent({landmarks:[p],worldLandmarks:[p]},time+=50);
+    }
+    send('open',7);
+    assert.equal(spreadTarget,1);
+    send('grab',1);send('open',2);
+    assert.equal(pickup.held,false);
+    const seen=[];
+    deck=[];
+    for(let i=0;i<photos.length;i++){
+      send('grab');
+      assert(pickup.held && !viewer.open);
+      const selected=pickup.index;
+      assert(selected>=0&&!seen.includes(selected));
+      seen.push(selected);
+      send('steady');send('release',1);send('grab',9);
+      assert.equal(pickup.index,selected);
+      send('release');
+      assert(!pickup.held&&spreadTarget);
+    }
+    send('grab');handEvent({landmarks:[]},time+=600);
+    assert(!pickup.held);
+    send('grab');send('fist',7);
+    assert(!pickup.held&&!spreadTarget);
+    send('apartT');assert(viewer.open);
+    send('closeT');assert(!viewer.open);
+  }
+  console.log('Both hands, hold, release, shuffle, lost tracking and folded fingers OK.');`
 ].join('\n');
 runInNewContext(giftChecks,{assert,console});

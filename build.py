@@ -31,14 +31,20 @@ def build():
     css = re.sub(r"url\(\.\./(assets/[^)]+)\)",
                  lambda m: "url(" + data_url(m[1]) + ")", text("src/style.css"))
     replace('<link rel="stylesheet" href="src/style.css">', "<style>" + css + "</style>")
-    app = text("src/app.js").replace("'assets/gifts.webp'", "'" + data_url("assets/gifts.webp") + "'")
-    replace('<script src="src/app.js"></script>', "<script>\n" + app + "</script>")
-    replace("<!-- Vendor notices in vendor/NOTICES.txt -->",
-            '<script type="text/plain" id="licenses">' + text("vendor/NOTICES.txt") + "</script>")
+    # Only the multi-file page needs to fetch resources when exporting an album.
+    app = re.sub(r"'(assets/[\w-]+\.webp)'", lambda m: "'" + data_url(m[1]) + "'",
+                 text("src/app.js"))
+    app = app.replace("async function exportAlbum()", "function exportAlbum()")
+    app = app.replace("    if($('auroraApp').src)await inlineAssets(parts);\n", "")
+    replace('<script id="auroraApp" src="src/app.js"></script>',
+            '<script id="auroraApp">\n' + app + "</script>")
+    replace('id="licenses" data-src="vendor/NOTICES.txt">', 'id="licenses">' + text("vendor/NOTICES.txt"))
     for kind in ("wasm", "model"):
         path = "vendor/" + kind + ".gz"
         replace(f'id="bin-{kind}" data-src="{path}">', f'id="bin-{kind}">' + base64_file(path))
-    replace('<script src="vendor/runtime.js"></script>', "<script>\n" + text("vendor/runtime.js") + "</script>")
+    replace('<script id="handRuntime" src="vendor/runtime.js"></script>',
+            '<script id="handRuntime">\n' + text("vendor/runtime.js") + "</script>")
+    replace('<script src="src/portable.js"></script>\n', '')
     return page
 
 

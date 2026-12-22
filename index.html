@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="vi">
-<head>
+<head><!--aurora-start-->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071923"><meta name="description" content="Điều khiển cây thông Giáng sinh bằng cử chỉ tay, xoay tán cây phủ tuyết và mở từng lời chúc dưới cực quang.">
+<meta name="theme-color" content="#281633"><meta name="description" content="Giáng sinh trong ánh hoàng hôn ở Đại học Tôn Đức Thắng. Xoay cây thông, mở thư và xem ảnh ngẫu nhiên với ngón cái và ngón trỏ.">
+<!-- Minh họa hoàng hôn dựa trên ảnh khuôn viên của TDTU, https://tdtu.edu.vn/sites/www/files/articles/2025/Dec/Su_kien_noi_bat_2025/cover2_0.jpg -->
 <title>Aurora Noël by Trọng</title>
 <meta name="author" content="Trọng">
 <link rel="stylesheet" href="src/style.css"><!--
@@ -101,25 +102,39 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 --></head>
 <body>
-<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol viewBox="0 0 24 24" id="i-present"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 9 5 1 9 4c1.7 1.3 3 5 3 5Zm0 0c10 0 7-8 3-5-1.7 1.3-3 5-3 5Z"/></symbol><symbol viewBox="0 0 24 24" id="i-snow"><g id="snowbranch"><path d="M12 1v11M9.7 3.2 12 5.6l2.3-2.4M8.8 5.6 12 8.9l3.2-3.3"/></g><use href="#snowbranch" transform="rotate(60 12 12)"/><use href="#snowbranch" transform="rotate(120 12 12)"/><use href="#snowbranch" transform="rotate(180 12 12)"/><use href="#snowbranch" transform="rotate(240 12 12)"/><use href="#snowbranch" transform="rotate(300 12 12)"/></symbol><symbol viewBox="0 0 24 24" id="i-camera"><rect x="2.8" y="6.4" width="13.1" height="11.3" rx="2.5"/><path d="m15.9 10 4.6-2.8q.8-.45.8.65v8.2q0 1-.8.55l-4.6-2.75"/></symbol><symbol viewBox="0 0 24 24" id="i-hand"><path d="M7.3 13.5 4.8 11c-1.9-1.5-3.6.4-2.1 2.3l5.2 6.5c1 1.3 2.8 1.9 4.9 1.9h1c4.7 0 6.9-3 6.9-7.1V8.8c0-2.3-2.9-2.4-2.9 0v3.6-7.2c0-2.1-3.1-2.2-3.1.1v7.1-8.8c0-2.1-3.2-2.4-3.2.1v8.5-6.5c0-2.2-3.1-2.4-3.1 0v8.6"/></symbol><symbol viewBox="0 0 24 24" id="i-pinch"><path d="m4.2 13.5 4.2 6.2c1.1 1.7 2.5 2.1 5.2 2.1 4.1 0 6.2-2.1 6.2-6V9.5c0-2.1-2.6-2.2-2.6-.1V13 6.4c0-2-2.8-2.1-2.8.1v5.2-8c0-2.1-2.8-2.1-2.8 0v7.4L9.8 8.3c-.6-.9-1.8-1.2-2.7-.5l-2.7 2c-.9.8-.4 2.5.8 2.5l2.9-1.1 2 3.3-2.9-2.1c-1.6-1.1-3.6-.9-3 1.1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-fist"><path d="M5 12.5V8.7a1.7 1.7 0 0 1 3.4 0v2.6-5a1.7 1.7 0 0 1 3.4 0v4.3-5.7a1.7 1.7 0 0 1 3.4 0v5.7-4a1.7 1.7 0 0 1 3.4 0v8.2c0 4.6-2 6.7-6.3 6.7h-.6c-2.5 0-4.3-.6-5.6-2.7l-2.3-3.9c-1-1.9.4-3.3 2-2.6l4 2.5"/></symbol><symbol viewBox="0 0 24 24" id="i-tree"><path d="m12 2-4.8 6.5H10l-4.5 5.4h3.3L4.8 19h14.4l-4-5.1h3.3L14 8.5h2.8L12 2Z"/><path d="M12 19v3"/></symbol><symbol viewBox="0 0 24 24" id="i-spark"><path d="m10.2 2.8 1.8 6 5.6 2-5.6 1.9-1.8 6.1-2-6.1-5.6-1.9 5.6-2 2-6Zm8 12.4 1 2.4 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.4Zm0-12 .8 2.1 2 .7"/></symbol><symbol viewBox="0 0 24 24" id="i-close"><path d="m6 6 12 12M18 6 6 18"/></symbol></defs></svg>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol viewBox="0 0 24 24" id="i-photo"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m4 18 4-4 3 3 5-6 5 5"/></symbol><symbol viewBox="0 0 24 24" id="i-present"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 9 5 1 9 4c1.7 1.3 3 5 3 5Zm0 0c10 0 7-8 3-5-1.7 1.3-3 5-3 5Z"/></symbol><symbol viewBox="0 0 24 24" id="i-snow"><g id="snowbranch"><path d="M12 1v11M9.7 3.2 12 5.6l2.3-2.4M8.8 5.6 12 8.9l3.2-3.3"/></g><use href="#snowbranch" transform="rotate(60 12 12)"/><use href="#snowbranch" transform="rotate(120 12 12)"/><use href="#snowbranch" transform="rotate(180 12 12)"/><use href="#snowbranch" transform="rotate(240 12 12)"/><use href="#snowbranch" transform="rotate(300 12 12)"/></symbol><symbol viewBox="0 0 24 24" id="i-camera"><rect x="2.8" y="6.4" width="13.1" height="11.3" rx="2.5"/><path d="m15.9 10 4.6-2.8q.8-.45.8.65v8.2q0 1-.8.55l-4.6-2.75"/></symbol><symbol viewBox="0 0 24 24" id="i-hand"><path d="M7.3 13.5 4.8 11c-1.9-1.5-3.6.4-2.1 2.3l5.2 6.5c1 1.3 2.8 1.9 4.9 1.9h1c4.7 0 6.9-3 6.9-7.1V8.8c0-2.3-2.9-2.4-2.9 0v3.6-7.2c0-2.1-3.1-2.2-3.1.1v7.1-8.8c0-2.1-3.2-2.4-3.2.1v8.5-6.5c0-2.2-3.1-2.4-3.1 0v8.6"/></symbol><symbol viewBox="0 0 24 24" id="i-pinch"><path d="m4.2 13.5 4.2 6.2c1.1 1.7 2.5 2.1 5.2 2.1 4.1 0 6.2-2.1 6.2-6V9.5c0-2.1-2.6-2.2-2.6-.1V13 6.4c0-2-2.8-2.1-2.8.1v5.2-8c0-2.1-2.8-2.1-2.8 0v7.4L9.8 8.3c-.6-.9-1.8-1.2-2.7-.5l-2.7 2c-.9.8-.4 2.5.8 2.5l2.9-1.1 2 3.3-2.9-2.1c-1.6-1.1-3.6-.9-3 1.1Z"/></symbol><symbol viewBox="0 0 24 24" id="i-fist"><path d="M5 12.5V8.7a1.7 1.7 0 0 1 3.4 0v2.6-5a1.7 1.7 0 0 1 3.4 0v4.3-5.7a1.7 1.7 0 0 1 3.4 0v5.7-4a1.7 1.7 0 0 1 3.4 0v8.2c0 4.6-2 6.7-6.3 6.7h-.6c-2.5 0-4.3-.6-5.6-2.7l-2.3-3.9c-1-1.9.4-3.3 2-2.6l4 2.5"/></symbol><symbol viewBox="0 0 24 24" id="i-tree"><path d="m12 2-4.8 6.5H10l-4.5 5.4h3.3L4.8 19h14.4l-4-5.1h3.3L14 8.5h2.8L12 2Z"/><path d="M12 19v3"/></symbol><symbol viewBox="0 0 24 24" id="i-spark"><path d="m10.2 2.8 1.8 6 5.6 2-5.6 1.9-1.8 6.1-2-6.1-5.6-1.9 5.6-2 2-6Zm8 12.4 1 2.4 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.4Zm0-12 .8 2.1 2 .7"/></symbol><symbol viewBox="0 0 24 24" id="i-close"><path d="m6 6 12 12M18 6 6 18"/></symbol></defs></svg>
 <noscript><p class="script-help">Trình xem này chưa chạy được hiệu ứng. Hãy mở file bằng trình duyệt hoặc <a href="https://aurora-noel-trong-dec.im-trong-0113.chatgpt.site/">mở cây thông trên web</a>.</p></noscript>
-<main id="world" aria-label="Cây thông Giáng sinh tương tác">
-<div id="frame"><div class="land"></div></div><div class="shade"></div><canvas id="scene" aria-hidden="true"></canvas>
+<main id="world" class="opening" aria-label="Cây thông Giáng sinh tương tác">
+<div id="frame"><div class="land"></div></div><div class="shade"></div><div id="cosmos" aria-hidden="true"></div><canvas id="sleigh" aria-hidden="true" hidden></canvas><canvas id="scene" aria-hidden="true"></canvas>
+<div id="photoField" aria-hidden="true" hidden></div>
+<button type="button" class="sound" id="openingMusic" aria-pressed="false" aria-label="Bật nhạc" title="We Wish You a Merry Christmas"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="openingMusicLabel">Bật nhạc</span></button>
+<button id="skipOpening">Bỏ qua<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 6 6 6-6 6m8-12 6 6-6 6"/></svg></button>
+<div id="feature" aria-hidden="true" hidden><img alt="" id="featureImg"><i id="sheen"></i></div>
+<div id="pinPhoto" aria-hidden="true" hidden><img alt="" id="pinImage"></div>
 <div id="sceneArea" aria-hidden="true"></div>
-<header><div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span>Aurora <i>Noël</i> <span class="byline">by <b>Trọng</b></span></span></div><div class="head-tools">
+<svg id="hanger" viewBox="0 0 380 123" aria-hidden="true"><defs><radialGradient id="shineThread"><stop stop-color="#ffe8b9" stop-opacity=".7"/><stop offset="1" stop-color="#ffdf9100"/></radialGradient></defs><g class="pendant"><path d="M6 0v48" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="6" cy="23.46" r="1.7" fill="#ffe9b4"/><circle cx="6" cy="51" r="11.34" fill="url(#shineThread)"/><g transform="translate(6 51) scale(7)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M45 0v81" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="45" cy="38.64" r="1.7" fill="#ffe9b4"/><circle cx="45" cy="84" r="16.200000000000003" fill="url(#shineThread)"/><path d="M45.00 74.00 L47.59 80.44 L54.51 80.91 L49.18 85.36 L50.88 92.09 L45.00 88.40 L39.12 92.09 L40.82 85.36 L35.49 80.91 L42.41 80.44Z" fill="#ebbd68" fill-opacity=".23" stroke="#ffe0a5" stroke-width="1.42"/><g transform="translate(45 84) scale(4.6000000000000005)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M82 0v33" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="82" cy="16.560000000000002" r="1.7" fill="#ffe9b4"/><circle cx="82" cy="36" r="8.100000000000001" fill="url(#shineThread)"/><g transform="translate(82 36) scale(5)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M134 0v65" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="134" cy="31.28" r="1.7" fill="#ffe9b4"/><circle cx="134" cy="68" r="12.96" fill="url(#shineThread)"/><g transform="translate(134 68) scale(8)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M193 0v96" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="193" cy="45.54" r="1.7" fill="#ffe9b4"/><circle cx="193" cy="99" r="25.92" fill="url(#shineThread)"/><path d="M193.00 83.00 L197.14 93.30 L208.22 94.06 L199.70 101.18 L202.40 111.94 L193.00 106.04 L183.60 111.94 L186.30 101.18 L177.78 94.06 L188.86 93.30Z" fill="#ebbd68" fill-opacity=".23" stroke="#ffe0a5" stroke-width="1.42"/><g transform="translate(193 99) scale(7.36)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M235 0v47" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="235" cy="23.0" r="1.7" fill="#ffe9b4"/><circle cx="235" cy="50" r="9.72" fill="url(#shineThread)"/><g transform="translate(235 50) scale(6)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M276 0v78" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="276" cy="37.260000000000005" r="1.7" fill="#ffe9b4"/><circle cx="276" cy="81" r="16.200000000000003" fill="url(#shineThread)"/><path d="M276.00 71.00 L278.59 77.44 L285.51 77.91 L280.18 82.36 L281.88 89.09 L276.00 85.40 L270.12 89.09 L271.82 82.36 L266.49 77.91 L273.41 77.44Z" fill="#ebbd68" fill-opacity=".23" stroke="#ffe0a5" stroke-width="1.42"/><g transform="translate(276 81) scale(4.6000000000000005)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M313 0v36" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="313" cy="17.94" r="1.7" fill="#ffe9b4"/><circle cx="313" cy="39" r="8.100000000000001" fill="url(#shineThread)"/><g transform="translate(313 39) scale(5)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g><g class="pendant"><path d="M357 0v67" stroke="#ffda91" stroke-opacity=".52" stroke-width=".85"/><circle cx="357" cy="32.2" r="1.7" fill="#ffe9b4"/><circle cx="357" cy="70" r="12.96" fill="url(#shineThread)"/><g transform="translate(357 70) scale(8)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></g></svg><header><div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span>Aurora <i>Noël</i> <span class="byline">by <b>Trọng</b></span></span></div><div class="head-tools">
 <button class="sound" id="music" aria-pressed="false" aria-label="Bật nhạc" title="We Wish You a Merry Christmas"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="word" id="musicLabel">Bật nhạc</span></button>
-<button class="guide" id="help" aria-label="Hướng dẫn cử chỉ"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><span class="word">Cử chỉ tay</span></button>
+<button class="guide" id="help" aria-label="Hướng dẫn cử chỉ"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><span class="word">Cử chỉ</span></button>
 <button id="focusView" title="Ngắm cây toàn màn hình" aria-label="Ngắm cây toàn màn hình" aria-pressed="false">
 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="expand" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="collapse" d="M9 4v5H4M15 4v5h5M4 15h5v5M15 20v-5h5"/></svg></button></div></header>
 <section class="hero"><div class="date"><span class="flake" aria-hidden="true">✦</span><span id="edition">25.12</span></div>
-<h1 lang="en">Merry <i>Christmas</i><span aria-hidden="true" class="glint"></span><span class="glint minor" aria-hidden="true"></span></h1>
-<p class="intro" id="intro"><span class="desktop">Kéo để xoay cây và ngắm tuyết phủ trên cành.<br></span>Chạm vào hộp quà để mở lời chúc.</p>
-<div class="action-row"><button id="camera" class="gold"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="cameraLabel">Bật camera</span></button><button id="switchLights" class="small-btn" aria-expanded="false" aria-controls="lightPanel" title="Chỉnh đèn">
+<h1 lang="en">Merry <i>Christmas</i><span aria-hidden="true" class="glint"></span><span class="glint minor" aria-hidden="true"></span></h1><svg id="flourish" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="strokeGold"><stop stop-color="#f6dcaa" stop-opacity=".55"/><stop offset=".52" stop-color="#ffde93"/><stop offset="1" stop-color="#ffdc9a" stop-opacity="0"/></linearGradient></defs><path d="M0 11Q102 6 172 9 M187 9 Q282 12 399 6" stroke="url(#strokeGold)" fill="none" stroke-width="1"/><g transform="translate(180 9) scale(9)"><path d="M0 -1Q.1 -.12 .72 0Q.1 .1 0 1Q-.11 .13 -.72 0Q-.12 -.16 0 -1Z" fill="#ffecaf"/><path d="M-.43 -.44L.43 .44M-.43 .44L.43 -.44" stroke="#ffe6ad" stroke-width=".055"/></g></svg>
+<p class="intro" id="intro">Kéo để xoay cây · Chạm quà để đọc thư<br>Tách hai ngón trên màn hình để bung cây.</p>
+<div id="slideBar" role="group" aria-label="Trình chiếu album" hidden>
+  <button id="slidePrev" aria-label="Lùi một ảnh" title="Ảnh trước"><svg class="icon" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+  <button id="playSlide" aria-label="Tạm dừng trình chiếu"><svg class="icon pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3.4"/></svg><svg class="icon play" viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg></button>
+  <button id="slideNext" aria-label="Tiến một ảnh" title="Ảnh sau"><svg class="icon" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+  <span id="slideCount"></span>
+  <button id="slideHide" aria-label="Ẩn trình chiếu" title="Ẩn trình chiếu"><svg class="icon"><use href="#i-close"/></svg></button>
+  <button id="slideResume"><svg class="icon" viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg>Trình chiếu</button>
+</div>
+<div id="foldHint">Chụm hai ngón để thu cây</div>
+<div class="action-row"><button id="album" class="gold" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>Album</button><button id="camera" class="small-btn"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="cameraLabel">Bật camera</span></button><button id="switchLights" class="small-btn" aria-expanded="false" aria-controls="lightPanel" title="Chỉnh đèn">
 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M9 15c0-2-3-3-3-7a6 6 0 0 1 12 0c0 4-3 5-3 7zM12 15v-4l-2-2m2 2 2-2"/></svg>Đèn</button></div></section>
 <section id="lightPanel" hidden aria-labelledby="lightTitle">
   <div class="lampRow"><h2 id="lightTitle">Đèn trên cây</h2><button id="hideLights" class="round" aria-label="Đóng bảng đèn"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="lampTones" role="group" aria-label="Màu đèn">
-    <button data-tone="0" aria-pressed="true">Vàng ấm</button><button data-tone="1" aria-pressed="false">Đa sắc</button><button data-tone="2" aria-pressed="false">Băng tuyết</button>
+    <button data-tone="0" aria-pressed="true">Vàng ấm</button><button data-tone="1" aria-pressed="false">Đa sắc</button><button data-tone="2" aria-pressed="false">Trắng xanh</button>
   </div>
   <label class="lampRow lampSwitch">Đèn tự nháy<input type="checkbox" role="switch" id="blink" checked></label>
   <div class="lampRow speed"><label for="speed">Chậm</label><input type="range" min="0" max="100" step="1" value="50" id="speed" aria-label="Tốc độ nháy"><span>Nhanh</span></div>
@@ -127,34 +142,64 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 <footer><section class="countdown" aria-label="Đếm ngược đến Giáng sinh"><p id="countTitle" class="count-title">Đếm ngược Giáng sinh</p><div class="times" id="clock"><div class="time"><b id="days">00</b><span>ngày</span></div><div class="time"><b id="hours">00</b><span>giờ</span></div><div class="time"><b id="mins">00</b><span>phút</span></div><div class="time"><b id="secs">00</b><span>giây</span></div></div></section>
-<nav class="dock" aria-label="Điều khiển cảnh"><button id="tree" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg>Cây thông</button><button id="burst" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Bung hạt</button></nav></footer>
+<nav class="dock" aria-label="Điều khiển cảnh"><button id="tree" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg>Cây thông</button><button id="burst" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span id="burstText">Bung hạt</span></button></nav></footer>
 <div id="viewfinder" hidden><video id="inputVideo" muted playsinline autoplay></video><canvas id="bones" width="200" height="150"></canvas><span id="handLabel">Đưa tay vào khung</span></div>
-<div id="cursor" class="cursor" hidden></div><div id="toast" role="status" hidden></div><span class="sr" id="announcement" aria-live="polite"></span>
+<button id="handMini" type="button" hidden aria-label="Xem lại ảnh vừa thu nhỏ"><img id="miniImage" alt=""></button><div id="toast" role="status" hidden></div><span class="sr" id="announcement" aria-live="polite"></span>
 </main>
-<dialog id="guideDialog" aria-labelledby="guideTitle"><div class="dialog-in"><div class="dialog-head"><h2 id="guideTitle">Cử chỉ tay</h2><button class="round" data-close="guideDialog" aria-label="Đóng hướng dẫn"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><ul class="gesture-list">
-<li><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg><div><strong>Xoay cây 360°</strong><small>Kéo ngang để xoay, kéo dọc để đổi góc nhìn. Tuyết sẽ phủ lên cành khi bạn xoay cây. Nút ở góc phải trên cùng giúp bạn ngắm cây gần hơn.</small></div></li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><div><strong>Xòe tay để bung hạt</strong><small>Bật camera và xòe bàn tay, hoặc tách hai ngón trên màn hình để cây và quà bung thành quả cầu ánh sáng. Kéo theo mọi hướng hoặc di chuyển lòng bàn tay đang xòe để xoay quả cầu.</small></div></li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-fist"/></svg><div><strong>Nắm tay để tụ cây</strong><small>Giữ tay nắm và di chuyển ngang để xoay. Trên màn hình, chụm hai ngón để thu cây.</small></div></li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg><div><strong>Mở lời chúc</strong><small>Chạm vào quà trên cây, ông già Noel, gấu bông hoặc chấm vàng trên quả cầu. Khi dùng camera, trỏ vào món quà rồi chụm ngón cái và ngón trỏ. Giữ nắm tay để đóng thiệp.</small></div></li></ul>
+<dialog id="albumDialog" aria-labelledby="albumTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><h2 id="albumTitle">Album của mình</h2><button class="round" data-close="albumDialog" aria-label="Đóng album"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="hint">Thêm tối đa 24 ảnh. Bật camera và xòe tay để bung cây. Làm dấu OK để lấy một ảnh ngẫu nhiên, giữ để xem và thả để ảnh bay về.</p>
+    <div class="albumTools"><button class="small-btn" id="addPhotos"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>Thêm ảnh</button><span id="howMany"></span></div>
+    <input type="file" id="pickPhotos" multiple accept="image/*" hidden>
+    <div id="photoGrid"></div>
+    <p id="albumStatus" role="status"></p>
+    <p class="hint" id="privacyText">Ảnh được xử lý trên máy. Để giữ ảnh sau khi đóng trang, hãy lưu và mở bản HTML mới. Ai có bản đó đều xem được ảnh.</p>
+    <div class="albumActions">
+      <button class="gold" id="flyPhotos"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Bung ảnh</button>
+      <button class="small-btn" id="savePhotos"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Lưu HTML kèm ảnh</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="photoDialog" aria-label="Xem ảnh">
+  <div id="print"><img id="largePhoto" alt="Ảnh được chọn"><button class="round" id="closePhoto" data-close="photoDialog" aria-label="Đóng ảnh"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="photoNav"><button id="prevPhoto" class="round" aria-label="Ảnh trước"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="position" aria-live="polite"></span><button id="nextPhoto" class="round" aria-label="Ảnh sau"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div id="handNote" hidden></div>
+</dialog>
+<dialog id="guideDialog" aria-labelledby="guideTitle"><div class="dialog-in"><div class="dialog-head"><h2 id="guideTitle">Cách điều khiển</h2><button class="round" data-close="guideDialog" aria-label="Đóng hướng dẫn"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><h3>Chạm màn hình · Không cần camera</h3>
+<ul class="gesture-list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg><div><strong>Tách hai ngón để bung cây</strong><small>Đặt hai ngón lên cây rồi tách ra để xem quả cầu ánh sáng và album. Chụm hai ngón để thu cây lại.</small></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><div><strong>Kéo một ngón để xoay</strong><small>Kéo ngang để xoay cây, kéo lên xuống để đổi góc nhìn. Khi cây bung ra, kéo theo mọi hướng để xoay quả cầu.</small></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><div><strong>Chạm quà hoặc đốm vàng để đọc thư</strong><small>Thêm ảnh vào Album để trình chiếu khi bung cây. Chạm ảnh để xem lớn, vuốt ngang để đổi ảnh.</small></div></li>
+</ul>
+<h3>Khi bật camera</h3>
+<ul class="gesture-list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><div><strong>Xòe tay để bung cây</strong><small>Thêm ảnh vào Album rồi xòe đủ năm ngón trước camera. Di chuyển bàn tay để xoay quả cầu.</small></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><div><strong>Chụm để lấy ảnh, thả để trả</strong><small>Giơ ba ngón cuối, chạm đầu ngón cái vào ngón trỏ như dấu OK. Giữ để xem ảnh, tách ra để ảnh bay về. Chụm lại để lấy tấm khác.</small></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-fist"/></svg><div><strong>Nắm tay để thu cây</strong><small>Gập cả năm ngón, giữ một nhịp rồi di chuyển ngang để xoay cây.</small></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><div><strong>Xem ảnh lớn bằng hai ngón</strong><small>Gập ba ngón cuối. Tách ngón cái và trỏ để mở ảnh lớn, chụm lại để thu nhỏ. Mỗi lượt sẽ xáo trộn toàn bộ album.</small></div></li>
+</ul>
 <p class="hint">Camera và video được xử lý ngay trên thiết bị. Dùng phím mũi tên để xoay cây và phím Esc để trở về.</p>
 <button type="button" id="replay" class="small-btn guide-bottom">Xem lại mở đầu</button>
 <button type="button" id="guideClip" class="small-btn guide-bottom">Chọn video cử chỉ</button> <button class="small-btn guide-bottom" data-close="guideDialog">Đã hiểu</button></div></dialog>
 <input type="file" accept="video/*" id="gestureClip" hidden>
 <dialog id="cameraHelp" aria-labelledby="cameraHeading" aria-describedby="cameraMessage"><div class="dialog-in">
 <div class="dialog-head"><h2 id="cameraHeading">Camera &amp; cử chỉ</h2><button class="round" data-close="cameraHelp" aria-label="Đóng">×</button></div>
-<p class="hint" id="cameraMessage"></p><p class="hint">Video bạn chọn được nhận diện ngay trên máy. Xòe tay trong video để bung cây, nắm lại để thu cây.</p>
+<p class="hint" id="cameraMessage"></p><p class="hint">Video bạn chọn được nhận diện ngay trên máy. Xòe tay để bung cây, làm dấu OK để lấy ảnh, thả để trả ảnh và nắm tay để thu cây.</p>
 <div class="camera-actions"><a class="gold" href="https://aurora-noel-trong-dec.im-trong-0113.chatgpt.site/" target="_blank" rel="noopener">Mở bản HTTPS</a><button id="chooseClip" class="small-btn">Chọn video cử chỉ</button><button class="small-btn" data-close="cameraHelp">Dùng cảm ứng</button></div></div></dialog>
 <dialog id="giftDialog" aria-labelledby="wishTitle" aria-describedby="wishText"><div class="wish-sheet">
 <button class="round wish-close" data-close="giftDialog" aria-label="Đóng thiệp"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
 <div class="parcel" aria-hidden="true"><span class="parcel-lid"><i></i></span></div>
 <p class="wish-label">Một lời gửi cậu</p><h2 id="wishTitle"></h2><p id="wishText"></p>
 <button class="small-btn" data-close="giftDialog">Đóng thiệp</button></div></dialog>
-<script src="src/app.js"></script>
-<!-- Vendor notices in vendor/NOTICES.txt -->
+<!--aurora-layout-end--><script id="albumData" type="application/json">[]</script>
+<script id="auroraApp" src="src/app.js"></script>
+<script type="text/plain" id="licenses" data-src="vendor/NOTICES.txt"></script>
 
 
 <script type="application/octet-stream" id="bin-wasm" data-src="vendor/wasm.gz"></script>
 <script type="application/octet-stream" id="bin-model" data-src="vendor/model.gz"></script>
 
-<script src="vendor/runtime.js"></script>
+<script id="handRuntime" src="vendor/runtime.js"></script>
+<script src="src/portable.js"></script>
 </body></html>

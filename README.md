@@ -1,6 +1,6 @@
 # Aurora-noel
 
-**Aurora Noël by Trọng** là một cây thông Giáng sinh tương tác dưới bầu trời cực quang. Kéo để xoay cây, tìm 72 bài thơ nhỏ trong những hộp quà, hoặc xòe tay để cả cây bung thành một quả cầu ánh sáng.
+**Aurora Noël by Trọng** là một cây thông Giáng sinh tương tác trong ánh hoàng hôn ở Đại học Tôn Đức Thắng. Kéo để xoay cây, tìm 72 bài thơ nhỏ trong những hộp quà, hoặc xòe tay để cả cây bung thành một quả cầu ánh sáng. Xoay cây để chuyển dần giữa sắc hồng, tím và xanh lá. Khi bung cây, những hạt sáng cũng đổi màu theo góc xoay.
 
 ## Chạy trên máy tính
 
@@ -26,19 +26,29 @@ python build.py
 
 Gửi **`dist/Aurora-Noel-Globe.html`** cho người nhận. File đã chứa cả hình ảnh, phông chữ, mã xử lý cử chỉ và mô hình nhận diện bàn tay. Có thể mở trực tiếp trong trình duyệt để xem cây, bật nhạc và chạm vào quà khi ngoại tuyến. File `index.html` ở thư mục gốc cần đi kèm các thư mục `src`, `assets` và `vendor`.
 
+## Tạo album riêng
+
+1. Chọn **Album → Thêm ảnh**. Chọn tối đa 24 tấm từ máy rồi đợi xử lý xong.
+2. Chọn **Bung ảnh** để xem trình chiếu. Chạm vào một ảnh để xem lớn, vuốt ngang để đổi ảnh.
+3. Để chia sẻ, vào lại **Album → Lưu HTML kèm ảnh** rồi gửi file `Aurora-Noel-Ky-Niem.html`. Album chỉ tồn tại trong phiên hiện tại cho đến khi bạn lưu file.
+
+Ảnh được xử lý trên máy. **Ai có file đã lưu đều xem được ảnh**. Bản mã nguồn và bản tạo bằng `python build.py` khởi đầu với album trống.
+
 ## Điều khiển
 
-| Muốn làm gì | Chuột, cảm ứng hoặc bàn phím | Camera |
+| Thao tác | Chuột, cảm ứng hoặc bàn phím | Camera |
 | --- | --- | --- |
-| Xoay cây và ngắm mặt phủ tuyết | Kéo ngang để xoay, kéo dọc để đổi góc nhìn. Có thể dùng phím mũi tên. | Nắm tay rồi di chuyển ngang. |
-| Bung thành quả cầu | Nhấn **Bung hạt** hoặc tách hai ngón trên màn hình. | Xòe bàn tay. |
-| Xoay quả cầu | Kéo ngang, dọc hoặc chéo rồi thả để cầu xoay theo đà. | Di chuyển lòng bàn tay đang xòe. |
-| Đọc lời chúc | Chạm trực tiếp vào hộp quà, ông già Noel, gấu bông hoặc một chấm vàng trên quả cầu. | Trỏ ngón tay vào quà rồi chụm ngón cái và ngón trỏ. |
-| Tụ lại thành cây | Nhấn **Cây thông** hoặc chụm hai ngón trên màn hình. | Nắm tay. Giữ nắm tay để đóng thiệp đang mở. |
+| Xoay cây | Kéo ngang, kéo dọc để đổi góc nhìn hoặc dùng phím mũi tên | Nắm tay và di chuyển ngang |
+| Bung cây | Nhấn **Bung hạt** hoặc **Bung ảnh**, hoặc tách hai ngón trên màn hình | Xòe đủ năm ngón và giữ một nhịp |
+| Xoay quả cầu | Kéo theo hướng bất kỳ rồi thả | Di chuyển bàn tay đang xòe |
+| Xem ảnh trong quả cầu | Chạm vào một ảnh | Giơ ba ngón cuối, chụm ngón cái và trỏ thành dấu OK. Giữ để xem, thả để trả ảnh, chụm lại để chọn ảnh khác |
+| Xem ảnh lớn | Chạm ảnh, vuốt ngang hoặc dùng phím trái và phải | Gập ba ngón cuối, tách ngón cái và trỏ để mở ảnh, chụm lại để thu nhỏ |
+| Thu cây | Nhấn **Cây thông** hoặc chụm hai ngón trên màn hình | Nắm cả bàn tay |
 
-- **Đèn** cho phép chọn Vàng ấm, Đa sắc hoặc Băng tuyết. Bật **Đèn tự nháy** để kéo thanh từ Chậm đến Nhanh. Tắt công tắc để đèn sáng đều.
-- **Bật nhạc** phát giai điệu Giáng sinh. Nút phóng to ở góc trên bên phải ẩn các điều khiển để ngắm cây.
-- **Cử chỉ tay** có hướng dẫn, nút **Xem lại mở đầu** và chức năng **Chọn video cử chỉ**.
+- Để đọc thiệp, chạm hộp quà, ông già Noel, gấu bông hoặc đốm vàng trong quả cầu.
+- Khi bật camera, trình chiếu tự động tạm dừng để bạn chọn ảnh. Mỗi lượt chọn ngẫu nhiên sẽ đi hết album trước khi xáo lại. Bạn có thể bấm **Trình chiếu** để xem tự động.
+- **Đèn** có ba lựa chọn Vàng ấm, Đa sắc và Trắng xanh. Bật **Đèn tự nháy** để chỉnh tốc độ.
+- Nhạc sẽ tự phát khi trình duyệt cho phép. Nếu chưa nghe thấy, chạm **Bật nhạc**. Dùng **Cử chỉ** để xem lại hướng dẫn hoặc mở lại phần giới thiệu.
 
 ## Dùng camera trên điện thoại
 
@@ -57,14 +67,16 @@ Hình ảnh camera và video được xử lý trên thiết bị bằng MediaPi
 | [index.html](index.html) | Tiêu đề, chữ ký, lời giới thiệu, bảng đèn và các hộp thoại |
 | [src/app.js](src/app.js) | Tìm `wishes` để sửa tiêu đề và bốn dòng thơ của từng thiệp (xuống dòng bằng `\n`), `lightSets` để đổi màu đèn, `turnBall` để sửa cách xoay, `classify` để xem nhận diện cử chỉ |
 | [src/style.css](src/style.css) | Màu sắc, phông chữ và bố cục trên điện thoại |
-| [assets](assets) | Cực quang, quà, ông già Noel, gấu bông và phông chữ |
+| [assets](assets) | Hình nền TDTU, cây thông, quà, ông già Noel, gấu bông và phông chữ |
 | [vendor](vendor) | Mô hình, WebAssembly, mã chạy MediaPipe và thông tin giấy phép |
+| [src/portable.js](src/portable.js) | Nhúng tài nguyên khi lưu album từ bản chạy trên máy chủ |
 | [build.py](build.py) | Ghép tất cả thành một file HTML duy nhất |
 
-Sau khi sửa, tải lại trang cục bộ, thử **Bung hạt → xoay → chạm một chấm vàng → đóng thiệp → Cây thông** rồi chạy lại `python build.py`. Nếu đã cài Node.js, có thể kiểm tra cấu trúc trang, số lời chúc, dữ liệu nhận diện và hình cầu ở bảy kích thước màn hình.
+Sau khi sửa, tải lại trang cục bộ, thử **Bung hạt → xoay → chạm một chấm vàng → đóng thiệp → Cây thông** rồi chạy lại `python build.py`. Nếu đã cài Node.js, có thể kiểm tra cấu trúc trang, 72 lời chúc, các cử chỉ mô phỏng và hình cầu ở bảy kích thước màn hình.
 
 ```sh
 node --check src/app.js
+node --check src/portable.js
 node tests/check.mjs
 ```
 
